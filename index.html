@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrokBot - Chatbox Web</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; text-align: center; }
+        #chatbox { width: 80%; max-width: 600px; margin: 20px auto; border: 1px solid #ccc; padding: 10px; background: white; height: 400px; overflow-y: scroll; }
+        #input { width: 70%; padding: 10px; }
+        button { padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .message { margin: 10px 0; }
+        .user { text-align: right; color: blue; }
+        .bot { text-align: left; color: green; }
+    </style>
+</head>
+<body>
+    <h1>GrokBot - Inspirado en Grok de xAI</h1>
+    <p>Pregúntame sobre datos, fechas, hechos o cálculos simples. ¡Soy útil y truthful!</p>
+    <div id="chatbox"></div>
+    <input type="text" id="input" placeholder="Escribe tu pregunta aquí...">
+    <button onclick="sendMessage()">Enviar</button>
+
+    <script>
+        // Respuestas predefinidas (similar al código Python)
+        const respuestas = {
+            "qué es grok": "Grok es una IA creada por xAI, inspirada en el universo de Hitchhiker's Guide to the Galaxy. Soy útil, truthful y me enfoco en responder preguntas de manera clara y directa.",
+            "qué fecha es hoy": `Hoy es ${new Date().toLocaleDateString('es-ES')}.`,
+            "qué hora es": `La hora actual es ${new Date().toLocaleTimeString('es-ES')}.`,
+            "cuál es la capital de españa": "La capital de España es Madrid.",
+            "cuántos años tiene el universo": "El universo tiene aproximadamente 13.8 mil millones de años, según las mediciones del Big Bang.",
+            "qué es la inteligencia artificial": "La inteligencia artificial (IA) es la simulación de procesos de inteligencia humana en máquinas, como aprender, razonar y resolver problemas.",
+            "cuál es el número pi": "Pi (π) es aproximadamente 3.14159, una constante matemática irracional usada en geometría.",
+            "qué es xai": "xAI es la compañía fundada por Elon Musk para desarrollar IA segura y beneficiosa, enfocada en entender el universo.",
+            "cuál es la población mundial": "Según estimaciones recientes (2023), la población mundial es de alrededor de 8 mil millones de personas.",
+            "qué es el cambio climático": "El cambio climático es el aumento a largo plazo de las temperaturas globales causado principalmente por actividades humanas, como la emisión de gases de efecto invernadero.",
+            // Agrega más
+        };
+
+        function responderPregunta(pregunta) {
+            pregunta = pregunta.toLowerCase().trim();
+            
+            // Buscar en diccionario
+            for (let clave in respuestas) {
+                if (pregunta.includes(clave)) {
+                    return respuestas[clave];
+                }
+            }
+            
+            // Fechas específicas
+            if (pregunta.includes("cuándo fue") || pregunta.includes("qué fecha fue")) {
+                if (pregunta.includes("einstein")) return "Albert Einstein nació el 14 de marzo de 1879.";
+                if (pregunta.includes("revolución francesa")) return "La Revolución Francesa comenzó en 1789.";
+                return "No tengo detalles específicos sobre esa fecha. ¿Puedes dar más contexto?";
+            }
+            
+            // Cálculos simples
+            if (pregunta.includes("cuánto es") || pregunta.includes("calcula")) {
+                try {
+                    let expresion = pregunta.replace("cuánto es", "").replace("calcula", "").trim();
+                    let resultado = eval(expresion); // Simple, pero inseguro
+                    return `El resultado es ${resultado}.`;
+                } catch {
+                    return "No pude calcular eso. Intenta con una expresión simple como '2+2'.";
+                }
+            }
+            
+            // Respuesta genérica
+            const genericas = [
+                "No estoy seguro de eso. ¿Puedes reformular la pregunta?",
+                "Como IA, tengo conocimientos limitados aquí, pero puedo intentar ayudar. ¿Qué más sabes?",
+                "Eso suena interesante. Basado en datos disponibles, no tengo una respuesta exacta. ¿Quieres que busque algo similar?"
+            ];
+            return genericas[Math.floor(Math.random() * genericas.length)];
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('input');
+            const chatbox = document.getElementById('chatbox');
+            const userMessage = input.value;
+            if (!userMessage) return;
+            
+            // Agregar mensaje del usuario
+            chatbox.innerHTML += `<div class="message user"><strong>Tú:</strong> ${userMessage}</div>`;
+            
+            // Respuesta del bot
+            const botResponse = responderPregunta(userMessage);
+            chatbox.innerHTML += `<div class="message bot"><strong>GrokBot:</strong> ${botResponse}</div>`;
+            
+            // Limpiar input y scroll
+            input.value = '';
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        // Permitir enviar con Enter
+        document.getElementById('input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
